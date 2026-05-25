@@ -1,0 +1,3 @@
+com.goodkarmallm.app:xml/network_security_config = 0x7f030000
+com.goodkarmallm.app:style/AppTheme = 0x7f020000
+com.goodkarmallm.app:drawable/ic_launcher = 0x7f010000

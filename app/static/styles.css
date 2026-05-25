@@ -1,0 +1,167 @@
+:root {
+  color-scheme: light;
+  --ink: #17202a;
+  --muted: #5b6776;
+  --line: #d9dee7;
+  --panel: #ffffff;
+  --bg: #f4f6f8;
+  --accent: #087f8c;
+  --ok: #157347;
+  --warn: #9a6700;
+  --bad: #b42318;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 32px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+h2 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+button {
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 14px;
+}
+
+main {
+  display: grid;
+  gap: 24px;
+  padding: 24px 32px 48px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.metrics article,
+section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.metrics span {
+  color: var(--muted);
+  display: block;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.metrics strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  min-width: 720px;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.status {
+  border-radius: 999px;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+
+.status-queued {
+  background: #e8eef6;
+  color: #334155;
+}
+
+.status-assigned {
+  background: #fff4ce;
+  color: var(--warn);
+}
+
+.status-completed {
+  background: #dff7e8;
+  color: var(--ok);
+}
+
+.status-accepted {
+  background: #dff7e8;
+  color: var(--ok);
+}
+
+.status-failed {
+  background: #fde7e7;
+  color: var(--bad);
+}
+
+.status-rejected {
+  background: #fde7e7;
+  color: var(--bad);
+}
+
+pre {
+  background: #101820;
+  border-radius: 6px;
+  color: #eaf2f8;
+  margin: 0;
+  overflow-x: auto;
+  padding: 14px;
+}

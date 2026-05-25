@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.goodkarmallm.app-debug-4:/xml_network_security_config.xml.flat",
+        "source": "com.goodkarmallm.app-main-6:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "com.goodkarmallm.app-debug-4:/drawable_ic_launcher.png.flat",
+        "source": "com.goodkarmallm.app-main-6:/drawable/ic_launcher.png"
+    }
+]

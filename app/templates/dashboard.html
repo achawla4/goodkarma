@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LLMSuite Coordinator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>LLMSuite Coordinator</h1>
+        <p>Lava Play Ultra four-device distributed training lab</p>
+      </div>
+      <form method="post" action="/api/admin/seed">
+        <button type="submit">Seed Tasks</button>
+      </form>
+    </header>
+
+    <main>
+      <section class="metrics">
+        {% for key, value in metrics.items() %}
+        <article>
+          <span>{{ key.replace('_', ' ') }}</span>
+          <strong>{{ value }}</strong>
+        </article>
+        {% endfor %}
+      </section>
+
+      <section>
+        <h2>Devices</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Device</th>
+                <th>Class</th>
+                <th>RAM</th>
+                <th>Runtime</th>
+                <th>Last heartbeat</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for device in devices %}
+              <tr>
+                <td>{{ device.profile.name }}</td>
+                <td>{{ device.profile.device_class }}</td>
+                <td>{{ device.profile.ram_mb }} MB</td>
+                <td>{{ device.profile.runtime }}</td>
+                <td>{{ device.last_heartbeat_at or 'none' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5">No devices registered.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Tasks</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Status</th>
+                <th>Profile</th>
+                <th>Shard</th>
+                <th>Runtime</th>
+                <th>Assigned</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for task in tasks %}
+              <tr>
+                <td>{{ task.task_id }}</td>
+                <td><span class="status status-{{ task.status }}">{{ task.status }}</span></td>
+                <td>{{ task.profile }}</td>
+                <td>{{ task.dataset_shard_id }}</td>
+                <td>{{ task.expected_runtime_seconds }}s</td>
+                <td>{{ task.assigned_to or '-' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="6">No tasks seeded.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+
+      <section>
+        <h2>Recent Results</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Result</th>
+                <th>Status</th>
+                <th>Device</th>
+                <th>Elapsed</th>
+                <th>Profile</th>
+                <th>Samples/s</th>
+                <th>Loss</th>
+                <th>Thermal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for result in results %}
+              <tr>
+                <td>{{ result.result_id }}</td>
+                <td><span class="status status-{{ result.status }}">{{ result.status }}</span></td>
+                <td>{{ result.device_id }}</td>
+                <td>{{ result.metrics.elapsed_ms if result.metrics.elapsed_ms is defined else '-' }} ms</td>
+                <td>{{ result.metrics.task_profile if result.metrics.task_profile is defined else '-' }}</td>
+                <td>{{ result.metrics.samples_per_second if result.metrics.samples_per_second is defined else '-' }}</td>
+                <td>{{ result.metrics.loss_before if result.metrics.loss_before is defined else '-' }} -> {{ result.metrics.loss_after if result.metrics.loss_after is defined else '-' }}</td>
+                <td>{{ result.metrics.thermal_before if result.metrics.thermal_before is defined else result.metrics.thermal if result.metrics.thermal is defined else '-' }} -> {{ result.metrics.thermal_after if result.metrics.thermal_after is defined else '-' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="8">No results submitted.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

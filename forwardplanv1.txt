@@ -1,0 +1,45 @@
+LLMSuite Forward Plan v1: Demonstrating a Usable X-Parameter Model
+
+This plan outlines the 10 sequential steps required to demonstrate a usable, end-to-end distributed model training run using a Windows PC coordinator and two connected Android phones.
+
+Goal:
+Train and improve a specific "X" parameter model (e.g., 1M parameters) by distributing dataset shards to two Android devices, executing on-device backpropagation, aggregating results on the Windows PC via federated averaging, and showing a measurable validation loss decrease.
+
+Step 1: Define the Model and Dataset Specifications
+- Choose/specify the target model size "X" (e.g., a 1M parameter model or a specific layer representation, such as a multi-layer perceptron or a small transformer block).
+- Set up a simple synthetic or mini-text dataset on the Windows PC.
+- Generate holdout validation data to evaluate model performance centrally.
+
+Step 2: Extend the Coordinator to Serve Model Parameters and Dataset Shards
+- Add endpoints or extend payload formats in the Flask backend (`app/coordinator.py`, `app/main.py`) to serve the initial model weights (or initialization seed) and specific dataset shard data to registered workers.
+
+Step 3: Implement Centralized Validation and Evaluation
+- Implement an evaluation module on the Windows PC (`app/validation.py` or a new evaluation script) that loads the aggregated model weights and runs them against the holdout test set to compute and log validation loss/perplexity.
+
+Step 4: Update the Android Network Client for Payload Downloads
+- Modify the Android API client (`ApiClient.java`, `MainActivity.java`) to download the training task payload, which includes both the current model weights and the dataset shard, storing them locally.
+
+Step 5: Replace Android Synthetic Loop with Real On-Device Backpropagation
+- Replace the synthetic placeholder training loop (`MeasuredWorkload.java`) with actual gradient descent/backpropagation computation on the downloaded model weights using the local dataset shard.
+- Keep execution bounded by time/steps to avoid thermal or battery issues.
+
+Step 6: Update Android Result Submission
+- Update the Android client to serialize and upload the newly trained weights (or weight deltas/gradients) back to the backend endpoint `/api/tasks/<task_id>/result`.
+
+Step 7: Configure and Install App on Two Lava Play Ultra-class Android Devices
+- Connect two identical Lava Play Ultra-class Android phones (Class B0, 6GB RAM) to the local Wi-Fi network.
+- Build the final worker APK with the updated ML training code and install it on both connected devices.
+
+Step 8: Perform Multi-Device Registration and Task Assignment
+- Start the Flask backend on the Windows PC.
+- Register both devices via the app's UI, ensuring they show up with distinct device IDs in the dashboard.
+- Assign separate task shards (e.g., Shard A and Shard B) of the same training round to each phone.
+
+Step 9: Run Distributed Training and Submit Updates
+- Trigger the training tasks concurrently on both phones.
+- Verify that both devices run backpropagation, record local metrics, and successfully upload their results (weight updates) to the Flask coordinator.
+
+Step 10: Aggregate and Evaluate the Updated Model
+- Trigger the aggregation endpoint (`/api/rounds/<round_id>/aggregate`) on the Flask backend.
+- Run federated averaging to merge the updates from both phones.
+- Run the evaluation module to verify that the validation loss of the aggregated model is lower than the initial baseline, demonstrating successful distributed learning.
