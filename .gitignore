@@ -1,0 +1,4 @@
+# Example
+path/to/sensitive_file
+*.secret
+*.txt
